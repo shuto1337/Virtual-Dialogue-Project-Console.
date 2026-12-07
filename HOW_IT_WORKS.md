@@ -1,106 +1,108 @@
-# How VDPC V1 works
+# Как работает VDPC V1
 
-VDPC V1 (Virtual Dialogue & Project Console) is a structured prompt. It gives an AI assistant a consistent way to organize work inside a conversation using human-readable slash commands.
+VDPC V1 (Virtual Dialogue & Project Console) — это структурированный промпт. Он задаёт ИИ-помощнику единый способ организовывать работу внутри диалога с помощью понятных slash-команд.
 
-It does not install software, open a real terminal or add permissions to the AI. Commands are conversational instructions defined by the prompt.
+VDPC не устанавливает программы, не открывает настоящий терминал и не добавляет ИИ новые разрешения. Команды являются текстовыми инструкциями, описанными в промпте.
 
-## 1. Initialize VDPC
+## 1. Запуск VDPC
 
-1. Download [VDPC_V1_prompt_v1.2.md](./VDPC_V1_prompt_v1.2.md).
-2. Start a new conversation with your chosen AI assistant.
-3. Paste the entire Markdown prompt as the initial instruction, or add it to a custom-instructions feature if it supports a prompt of this size.
-4. Enter `/help` to view the command reference.
+1. Скачай [VDPC_V1_prompt_v1.2.md](./VDPC_V1_prompt_v1.2.md).
+2. Начни новый диалог с выбранным ИИ-помощником.
+3. Вставь весь Markdown-промпт первым сообщением или добавь его в пользовательские инструкции, если платформа поддерживает такой объём текста.
+4. Введи `/help`, чтобы посмотреть список команд.
 
-If a platform has a small custom-instructions limit, use the prompt as the first message in a new chat instead.
+Если у платформы есть ограничение на размер пользовательских инструкций, используй промпт первым сообщением в новом чате.
 
-## 2. Create and manage topics
+## 2. Создание и управление темами
 
-Topics separate unrelated work so project details do not get mixed together.
+Темы помогают разделять несвязанные задачи, чтобы детали разных проектов не смешивались.
 
-Example:
+Пример:
 
 ```text
-/topic create Website development
+/topic create Разработка сайта
 /topics
 /topic open T001
-/topic note T001 Use Firebase Realtime Database
+/topic note T001 Использовать Firebase Realtime Database
 /topic summary T001
 /topic next T001
 ```
 
-A topic can contain a unique ID, title, description, status (ACTIVE, PAUSED or ARCHIVED), decisions, constraints, a summary, the last confirmed point and the next step.
+Тема может содержать уникальный ID, название, описание, статус (ACTIVE, PAUSED или ARCHIVED), решения, ограничения, краткое резюме, последнюю подтверждённую точку и следующий шаг.
 
-The assistant should only record information available in the conversation. It must not invent missing history or dates.
+Помощник должен записывать только ту информацию, которая действительно присутствует в диалоге. Нельзя выдумывать отсутствующую историю или даты.
 
-## 3. Slash commands
+## 3. Slash-команды
 
-Commands begin with `/` and are interpreted by the assistant as text instructions.
+Команды начинаются с символа `/` и интерпретируются помощником как текстовые инструкции.
 
-| Command | Purpose |
+| Команда | Назначение |
 | --- | --- |
-| `/help` | Show available commands |
-| `/about` | Explain VDPC |
-| `/version` | Show prompt version |
-| `/profile developer` | Use the development profile |
-| `/profile researcher` | Use the research profile |
-| `/summarize` | Summarize supplied content |
-| `/code full html` | Request a complete HTML file |
-| `/plan` | Build a step-by-step plan |
-| `/risks` | Review risks in a plan |
+| `/help` | Показать список доступных команд |
+| `/about` | Рассказать о VDPC |
+| `/version` | Показать версию промпта |
+| `/profile developer` | Включить профиль разработки |
+| `/profile researcher` | Включить профиль исследователя |
+| `/summarize` | Кратко пересказать предоставленный материал |
+| `/code full html` | Запросить полный HTML-файл |
+| `/plan` | Составить пошаговый план |
+| `/risks` | Проверить план на риски |
 
-The prompt also defines commands for writing, coding, research, learning, analysis, settings and creative work. Use `/help` in the active conversation for the complete list.
+В промпте также описаны команды для письма, программирования, исследований, обучения, анализа, настроек и творческих задач. Полный список можно получить командой `/help` в активном диалоге.
 
-## 4. Transfer work between chats
+## 4. Перенос работы между чатами
 
-A conversation may reach its context limit, and a new chat may not know what happened in an older one. VDPC includes export and import commands.
+У диалога может закончиться доступный контекст, а новый чат не будет знать, что происходило в старом. В VDPC предусмотрены команды экспорта и импорта.
 
-Export one topic:
+Экспорт одной темы:
 
 ```text
 /topic export T001
 ```
 
-Export all known topics:
+Экспорт всех известных тем:
 
 ```text
 /topics export
 ```
 
-Create a larger backup:
+Создание расширенной резервной копии:
 
 ```text
 /topic backup
 ```
 
-Save the resulting text block. In a new conversation initialized with VDPC, use `/topic import` and provide the saved block.
+Сохрани полученный текстовый блок. В новом диалоге, где уже запущен VDPC, используй `/topic import` и передай сохранённый блок.
 
-This is a portable text summary, not an automatic cloud database. Save it yourself if you need a reliable backup.
+Это переносимое текстовое резюме, а не автоматическая облачная база данных. Для надёжной резервной копии сохрани его самостоятельно.
 
-## 5. Image watermark
+## 5. Водяная метка на изображениях
 
-The VDPC V1.2 prompt instructs the assistant to put the visible text `VDPC V1` watermark on every generated image, including each image in a batch or series. It also says not to claim that a watermark was applied if the available image tools cannot actually add it. The user can explicitly request removal.
+Промпт VDPC V1.2 требует размещать видимую надпись `VDPC V1` на каждом сгенерированном изображении, в том числе на каждом изображении в серии или наборе. Также он запрещает утверждать, что метка добавлена, если доступные инструменты генерации изображений фактически не могут этого сделать. Пользователь может явно попросить убрать водяную метку.
 
-## 6. Profiles
+## 6. Профили
 
-Profiles change the assistant's approach to a task. Examples:
+Профили меняют подход помощника к задаче. Например:
 
-- `direct` — concise, direct responses.
-- `developer` — software and website development.
-- `researcher` — research and source checking.
-- `analyst` — comparisons and structured reasoning.
-- `writer` — drafting and editing.
-- `tutor` — explanations and learning.
-- `security` — defensive security work.
-- `creative` — brainstorming and creative tasks.
+- `direct` — короткие и прямые ответы.
+- `developer` — разработка программ и сайтов.
+- `researcher` — исследования и проверка источников.
+- `analyst` — сравнения и структурированный анализ.
+- `writer` — создание и редактирование текстов.
+- `tutor` — объяснения и обучение.
+- `security` — задачи по защитной безопасности.
+- `creative` — генерация идей и творческие задачи.
 
-Example: `/profile developer`.
+Пример: `/profile developer`.
 
-## 7. Limitations
+## 7. Ограничения
 
-VDPC is not an executable shell, plugin, agent runtime or database. A prompt alone cannot access accounts, websites, files or devices without platform-provided tools and permission. It cannot save topic data permanently outside the conversation, change the AI model, unlock unavailable features, bypass platform safety rules or guarantee identical behavior across services.
+VDPC не является исполняемой командной оболочкой, плагином, средой запуска агентов или базой данных. Один промпт не может получить доступ к аккаунтам, сайтам, файлам или устройствам без инструментов и разрешений, предоставленных платформой.
 
-The assistant must describe its actual capabilities honestly. Tool access depends on the platform and user settings.
+Он не может самостоятельно сохранять данные тем за пределами диалога, менять модель ИИ, открывать недоступные функции, обходить правила безопасности платформы или гарантировать одинаковую работу во всех сервисах.
 
-## Version
+Помощник должен честно описывать свои реальные возможности. Доступ к инструментам зависит от платформы и настроек пользователя.
 
-This guide describes **VDPC V1, prompt version 1.2 — Markdown edition**.
+## Версия
+
+Это руководство описывает **VDPC V1, версия промпта 1.2 — Markdown edition**.
