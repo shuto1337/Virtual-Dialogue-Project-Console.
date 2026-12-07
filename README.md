@@ -1,53 +1,59 @@
 # VDPC V1 — Virtual Dialogue & Project Console
 
-**VDPC V1** is a universal Markdown prompt that turns an AI conversation into an organized workspace with topics, profiles and slash-style commands.
+**VDPC V1** — универсальный Markdown-промпт, который превращает диалог с ИИ в организованное рабочее пространство с темами, профилями и slash-командами.
 
-## Download
+[![Сайт разработчика](https://img.shields.io/badge/САЙТ_РАЗРАБОТЧИКА-unimemory.gt.tc-7c8cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://unimemory.gt.tc)
+[![GitHub](https://img.shields.io/badge/GitHub-РЕПОЗИТОРИЙ-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shuto1337/Virtual-Dialogue-Project-Console.)
+[![Лицензия](https://img.shields.io/badge/ЛИЦЕНЗИЯ-CC_BY_4.0-45b883?style=for-the-badge&logo=creativecommons&logoColor=white)](./LICENSE)
 
-[Download VDPC V1.2 — Markdown edition](./VDPC_V1_prompt_v1.2.md)
+## Скачать
 
-## What it does
+[Скачать VDPC V1.2 — Markdown-файл](./VDPC_V1_prompt_v1.2.md)
 
-- Organizes separate projects and subjects into named topics.
-- Provides commands such as `/help`, `/topic create`, `/topic open`, `/summarize` and `/code full`.
-- Offers profiles for development, research, analysis, writing, learning and creative work.
-- Tracks decisions, constraints, summaries and next steps within the available conversation context.
-- Supports topic export and import to transfer project summaries between chats.
-- Encourages complete code files and honest capability claims.
-- Requires a visible `VDPC V1` watermark on generated images unless the user explicitly requests its removal.
+## Возможности
 
-## Quick start
+- Разделяет проекты и разные задачи на именованные темы.
+- Предоставляет команды вроде `/help`, `/topic create`, `/topic open`, `/summarize` и `/code full`.
+- Поддерживает профили для разработки, исследований, анализа, письма, обучения и творчества.
+- Помогает фиксировать решения, ограничения, краткие итоги и следующие шаги в пределах доступного контекста диалога.
+- Позволяет экспортировать и импортировать темы, чтобы переносить резюме проектов между чатами.
+- Поощряет выдачу полных файлов с кодом и честное описание возможностей ИИ.
+- Требует видимую водяную метку `VDPC V1` на каждом сгенерированном изображении, если пользователь явно не попросил убрать её.
 
-1. Download [VDPC_V1_prompt_v1.2.md](./VDPC_V1_prompt_v1.2.md).
-2. Paste the complete prompt into a new AI conversation or a supported custom-instructions field.
-3. Enter `/help` to see the command reference.
-4. Create a workspace with `/topic create Project name`.
-5. Use `/topic export` or `/topic backup` to save a portable text summary.
+## Быстрый запуск
 
-Read [HOW_IT_WORKS.md](./HOW_IT_WORKS.md) for the full guide.
+1. Скачай файл [VDPC_V1_prompt_v1.2.md](./VDPC_V1_prompt_v1.2.md).
+2. Вставь промпт целиком в новый диалог с выбранным ИИ или в поддерживаемое поле пользовательских инструкций.
+3. Введи `/help`, чтобы открыть справку по командам.
+4. Создай рабочую область командой `/topic create Название проекта`.
+5. Используй `/topic export` или `/topic backup`, чтобы сохранить переносимое текстовое резюме.
 
-## Important limitations
+Подробная инструкция находится в файле [HOW_IT_WORKS.md](./HOW_IT_WORKS.md).
 
-VDPC is a prompt, not a standalone application or real operating-system terminal. Commands are interpreted by the AI in the conversation. A prompt cannot create permanent storage, grant external access, enable unavailable tools, bypass platform rules or guarantee that context survives in a new chat. Use topic export/backup when you need to transfer work reliably.
+## Важные ограничения
 
-Actual capabilities depend on the AI platform, model, enabled tools and context limits.
+VDPC — это промпт, а не отдельное приложение и не настоящий терминал операционной системы. Команды обрабатываются ИИ как инструкции внутри диалога. Один только промпт не может создать постоянное хранилище, предоставить внешний доступ, включить отсутствующие инструменты, обойти правила платформы или гарантировать сохранение контекста в новом чате.
 
-## Repository contents
+Если нужно надёжно перенести работу, используй экспорт или резервную копию темы.
 
-- `VDPC_V1_prompt_v1.2.md` — original prompt, version 1.2.
-- `index.html` — landing page for GitHub Pages.
-- `HOW_IT_WORKS.md` — usage guide.
-- `.gitignore` — common local/editor exclusions.
-- `LICENSE` — project license.
-- `.github/workflows/pages.yml` — GitHub Pages deployment workflow.
+Фактические возможности зависят от платформы, модели, подключённых инструментов и ограничений контекста.
 
-## License
+## Содержимое репозитория
 
-The prompt and documentation are published under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, unless a file states otherwise. You may share and adapt them, including commercially, with appropriate attribution.
+- `VDPC_V1_prompt_v1.2.md` — исходный промпт, версия 1.2.
+- `index.html` — главная страница проекта для GitHub Pages.
+- `HOW_IT_WORKS.md` — руководство по использованию.
+- `.gitignore` — стандартные исключения для локальных файлов и редакторов.
+- `LICENSE` — лицензия проекта.
+- `.github/workflows/pages.yml` — автоматическая публикация GitHub Pages.
 
-See [LICENSE](./LICENSE).
+## Лицензия
+
+Промпт и документация распространяются по лицензии **Creative Commons Attribution 4.0 International (CC BY 4.0)**, если для конкретного файла не указано иное. Материалы можно распространять и адаптировать, в том числе в коммерческих целях, при условии указания авторства.
+
+Подробнее: [LICENSE](./LICENSE).
 
 ---
 
 **VDPC V1 · Virtual Dialogue & Project Console**  
-Version **1.2 — Markdown edition**
+Версия **1.2 — Markdown edition**
