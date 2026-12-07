@@ -2,7 +2,7 @@
 
 **VDPC V1** — универсальный Markdown-промпт, который превращает диалог с ИИ в организованное рабочее пространство с темами, профилями и slash-командами.
 
-[![Сайт разработчика](https://img.shields.io/badge/САЙТ_РАЗРАБОТЧИКА-unimemory.gt.tc-7c8cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://unimemory.gt.tc)
+[![Сайт разработчика](https://img.shields.io/badge/САЙТ_РАЗРАБОТЧИКА-tretiy1337.ru-7c8cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tretiy1337.ru)
 [![GitHub](https://img.shields.io/badge/GitHub-РЕПОЗИТОРИЙ-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shuto1337/Virtual-Dialogue-Project-Console.)
 [![Лицензия](https://img.shields.io/badge/ЛИЦЕНЗИЯ-CC_BY_4.0-45b883?style=for-the-badge&logo=creativecommons&logoColor=white)](./LICENSE)
 
