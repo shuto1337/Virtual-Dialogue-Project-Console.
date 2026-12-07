@@ -3,96 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <link rel="icon" type="image/png" href="./assets/VDPC-logo.png">
-  <link rel="apple-touch-icon" href="./assets/VDPC-logo.png">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="VDPC V1 — Virtual Dialogue & Project Console. Markdown-система для организации диалогов, проектов и работы с ИИ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VDPC V1 — Virtual Dialogue & Project Console">
+  <meta property="og:description" content="Порядок в диалогах. Контроль над проектами.">
   <meta property="og:image" content="https://shuto1337.github.io/Virtual-Dialogue-Project-Console./assets/VDPC-logo.png">
   <meta property="og:image:alt" content="Логотип VDPC V1">
-  <meta name="description" content="VDPC V1 — Virtual Dialogue & Project Console. Универсальный Markdown-промпт для организации диалогов, проектов и командной работы с ИИ.">
+  <link rel="icon" type="image/png" href="./assets/VDPC-logo.png">
+  <link rel="apple-touch-icon" href="./assets/VDPC-logo.png">
   <title>VDPC V1 — Virtual Dialogue & Project Console</title>
   <style>
-    :root{color-scheme:dark;--bg:#080c18;--panel:rgba(18,27,49,.78);--line:rgba(173,194,255,.16);--text:#edf2ff;--muted:#9eaccb;--accent:#9aabff;--accent2:#78e1d0}
+    :root{
+      color-scheme:dark;
+      --bg:#070a13;
+      --surface:rgba(17,23,42,.66);
+      --surface-strong:rgba(22,30,54,.88);
+      --line:rgba(180,198,255,.13);
+      --text:#f2f5ff;
+      --muted:#a3aec9;
+      --blue:#a8b7ff;
+      --cyan:#83eadb;
+      --radius:24px;
+    }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 8%,rgba(86,107,214,.22),transparent 38rem),radial-gradient(ellipse at 90% 35%,rgba(58,181,166,.12),transparent 34rem),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{
+      margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);
+      background:
+        radial-gradient(ellipse at 50% -18%,rgba(103,121,255,.25),transparent 42rem),
+        radial-gradient(ellipse at 100% 42%,rgba(49,190,174,.10),transparent 34rem),
+        radial-gradient(ellipse at 0% 75%,rgba(76,93,190,.10),transparent 36rem),var(--bg);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.65;
+    }
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
     a{color:inherit}
-    .wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
-    header{padding:26px 0;border-bottom:1px solid var(--line)}
-    .nav{display:flex;justify-content:space-between;align-items:center;gap:18px}
-    .brand{font-weight:800;letter-spacing:.12em;font-size:.9rem}
-    .nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
-    .hero{padding:104px 0 76px}
-    .hero-logo{display:block;width:min(100%,360px);height:auto;margin:0 auto 34px;filter:drop-shadow(0 18px 42px rgba(100,130,255,.2))}
-    .hero{text-align:center}
-    .hero .lead{margin-left:auto;margin-right:auto}
-    .hero .actions,.hero .badges,.hero .meta{justify-content:center}
-    .eyebrow{color:var(--accent2);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:750}
-    h1{max-width:850px;margin:18px 0;font-size:clamp(2.8rem,8vw,5.8rem);line-height:.99;letter-spacing:-.065em}
-    h1 span{color:var(--accent)}
-    .lead{max-width:720px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.22rem)}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:14px;text-decoration:none;font-weight:750;border:1px solid var(--line);transition:transform .18s ease,border-color .18s ease}
-    .button:hover{transform:translateY(-2px);border-color:rgba(173,194,255,.48)}
-    .primary{color:#0a1020;background:linear-gradient(120deg,#c0caff,#83e7d8);border:0}
-    .secondary{background:rgba(255,255,255,.045)}
-    .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;color:var(--muted);font-size:.82rem}
-    .meta span{border:1px solid var(--line);background:rgba(255,255,255,.035);padding:5px 10px;border-radius:999px}\n    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}\n    .badges a{display:inline-flex;transition:transform .18s ease,filter .18s ease}\n    .badges a:hover{transform:translateY(-2px);filter:brightness(1.15)}\n    .badges img{display:block;height:29px}
-    section{padding:42px 0}
-    .section-title{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.04em;margin:0 0 10px}
-    .section-lead{color:var(--muted);max-width:700px;margin:0 0 24px}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .card{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 60px rgba(0,0,0,.12)}
-    .card h3{margin:0 0 8px;font-size:1.05rem}
-    .card p{color:var(--muted);margin:0;font-size:.94rem}
-    .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .step{padding:18px;border-top:1px solid var(--line);color:var(--muted)}
-    .step:before{counter-increment:step;content:"0" counter(step);display:block;color:var(--accent2);font-weight:800;margin-bottom:10px}
-    .step strong{color:var(--text);display:block;margin-bottom:5px}
-    .note{border:1px solid rgba(120,225,208,.22);background:rgba(120,225,208,.055);padding:18px 20px;border-radius:16px;color:var(--muted)}
-    .note strong{color:var(--text)}
-    footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 42px;color:var(--muted);font-size:.88rem}
-    footer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-    footer a{color:var(--accent);text-decoration:none}
-    @media(max-width:760px){.hero{padding:76px 0 54px}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.nav nav{display:none}}
-    @media(max-width:420px){.wrap{width:min(100% - 28px,1080px)}.steps{grid-template-columns:1fr}.actions .button{width:100%}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important}}
+    .wrap{width:min(1120px,calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(180,198,255,.10);background:rgba(7,10,19,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:.88rem;font-weight:850;letter-spacing:.13em}
+    .brand-mark{width:34px;height:34px;object-fit:contain}
+    .nav-links{display:flex;align-items:center;gap:28px}
+    .nav-links a{font-size:.9rem;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-download{padding:9px 15px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.045);color:var(--text)!important}
+    .hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:88px 0 94px}
+    .hero:before{content:"";position:absolute;top:62px;left:50%;transform:translateX(-50%);width:min(700px,90vw);height:460px;border-radius:50%;background:rgba(105,126,255,.11);filter:blur(90px);pointer-events:none;z-index:-1}
+    .logo-frame{width:min(300px,68vw);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 30px;position:relative}
+    .logo-frame:before{content:"";position:absolute;inset:9%;border-radius:50%;background:rgba(105,133,255,.18);filter:blur(45px)}
+    .hero-logo{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 48px rgba(89,112,255,.25))}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 13px;border:1px solid rgba(131,234,219,.2);border-radius:999px;background:rgba(131,234,219,.055);color:var(--cyan);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    h1{width:100%;max-width:900px;margin:25px auto 0;font-size:clamp(2.55rem,7.2vw,5.55rem);font-weight:850;line-height:1.02;letter-spacing:-.065em;text-align:center}
+    h1 span{display:block;margin-top:8px;background:linear-gradient(100deg,#aebcff 10%,#83eadb 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:690px;margin:25px auto 0;color:var(--muted);font-size:clamp(1rem,2vw,1.18rem);line-height:1.8;text-align:center}
+    .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin-top:34px}
+    .button{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 22px;border-radius:15px;text-decoration:none;font-size:.94rem;font-weight:800;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+    .button:hover{transform:translateY(-3px)}
+    .primary{color:#09111c;background:linear-gradient(115deg,#c1caff,#83eadb);box-shadow:0 10px 34px rgba(117,160,255,.19)}
+    .primary:hover{box-shadow:0 15px 42px rgba(117,160,255,.3)}
+    .secondary{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text)}
+    .secondary:hover{border-color:rgba(174,190,255,.36);background:rgba(255,255,255,.075)}
+    .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:29px}
+    .meta span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.025);color:#aeb9d5;font-size:.77rem}
+    .section{padding:68px 0}
+    .section-head{max-width:720px;margin-bottom:28px}
+    .kicker{color:var(--cyan);font-size:.72rem;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
+    .section-title{margin:9px 0 10px;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.045em}
+    .section-lead{margin:0;color:var(--muted);font-size:1rem}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .card{position:relative;min-height:190px;padding:25px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(25,34,61,.78),rgba(12,17,32,.72));box-shadow:0 18px 55px rgba(0,0,0,.16);overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+    .card:after{content:"";position:absolute;right:-55px;top:-65px;width:150px;height:150px;border-radius:50%;background:rgba(125,151,255,.08);filter:blur(25px);pointer-events:none}
+    .card:hover{transform:translateY(-5px);border-color:rgba(168,183,255,.3);background:linear-gradient(145deg,rgba(31,43,76,.88),rgba(13,20,37,.82))}
+    .card-index{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-bottom:17px;border-radius:11px;border:1px solid rgba(168,183,255,.2);background:rgba(168,183,255,.08);color:var(--blue);font-size:.78rem;font-weight:850}
+    .card h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.015em}
+    .card p{margin:0;color:var(--muted);font-size:.91rem;line-height:1.7}
+    .start-panel{padding:30px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(135deg,rgba(24,33,60,.8),rgba(12,18,33,.72));box-shadow:0 22px 70px rgba(0,0,0,.18)}
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+    .step{padding:19px;border-radius:17px;background:rgba(255,255,255,.035);border:1px solid rgba(180,198,255,.09);color:var(--muted);font-size:.9rem}
+    .step-number{display:block;margin-bottom:14px;color:var(--cyan);font-size:.78rem;font-weight:900;letter-spacing:.12em}
+    .step strong{display:block;margin-bottom:6px;color:var(--text);font-size:.96rem}
+    .notice{display:flex;gap:15px;align-items:flex-start;padding:21px 23px;border:1px solid rgba(131,234,219,.17);border-radius:18px;background:rgba(131,234,219,.045);color:var(--muted);font-size:.92rem}
+    .notice-mark{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:rgba(131,234,219,.1);color:var(--cyan);font-weight:900}
+    .notice strong{color:var(--text)}
+    footer{margin-top:42px;border-top:1px solid var(--line);background:rgba(4,7,14,.38)}
+    .footer-inner{min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--muted);font-size:.85rem}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    footer a{color:var(--blue);text-decoration:none}
+    footer a:hover{text-decoration:underline}
+    @media(max-width:800px){.hero{padding:68px 0 75px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.section{padding:52px 0}}
+    @media(max-width:560px){.wrap{width:min(100% - 30px,1120px)}.nav{height:66px}.nav-links{gap:12px}.nav-links a:not(.nav-download){display:none}.nav-download{font-size:.8rem;padding:8px 11px}.hero{padding:54px 0 62px}.logo-frame{width:min(245px,67vw);margin-bottom:25px}h1{font-size:clamp(2.45rem,12vw,3.8rem);letter-spacing:-.06em}.lead{font-size:1rem}.actions{width:100%;flex-direction:column}.button{width:100%}.feature-grid,.steps{grid-template-columns:1fr}.card{min-height:0;padding:22px}.start-panel{padding:20px}.footer-inner{padding:25px 0;align-items:flex-start;flex-direction:column}.section{padding:43px 0}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header><div class="wrap nav"><div class="brand">VDPC / V1</div><nav aria-label="Основная навигация"><a href="#features">Возможности</a> &nbsp;&nbsp; <a href="#start">Начало работы</a> &nbsp;&nbsp; <a href="./HOW_IT_WORKS.md">Документация</a></nav></div></header>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="VDPC V1, главная">
+        <img class="brand-mark" src="./assets/VDPC-logo.png" alt="">
+        <span>VDPC / V1</span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#start">Начало работы</a>
+        <a href="./HOW_IT_WORKS.md">Документация</a>
+        <a class="nav-download" href="./VDPC_V1_prompt_v1.2.md" download>Скачать промпт</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
     <section class="hero wrap">
-      <img class="hero-logo" src="./assets/VDPC-logo.png" alt="Логотип VDPC V1" width="720" height="720">
-      <div class="eyebrow">Virtual Dialogue & Project Console</div>
-      <h1>Порядок в диалогах.<br><span>Контроль над проектами.</span></h1>
-      <p class="lead">VDPC V1 — универсальный Markdown-промпт, который превращает обычный чат с ИИ в структурированное рабочее пространство с темами, профилями и slash-командами.</p>
-      <div class="actions"><a class="button primary" href="./VDPC_V1_prompt_v1.2.md" download>Скачать промпт V1.2</a><a class="button secondary" href="./HOW_IT_WORKS.md">Как это работает</a></div>
+      <div class="logo-frame">
+        <img class="hero-logo" src="./assets/VDPC-logo.png" alt="Логотип VDPC V1" width="720" height="720">
+      </div>
+      <div class="eyebrow">Virtual Dialogue &amp; Project Console</div>
+      <h1>Порядок в диалогах.<span>Контроль над проектами.</span></h1>
+      <p class="lead">VDPC V1 превращает обычный чат с ИИ в структурированное рабочее пространство. Темы, профили, команды и переносимые резюме помогают держать проекты под контролем.</p>
+      <div class="actions">
+        <a class="button primary" href="./VDPC_V1_prompt_v1.2.md" download>Скачать промпт V1.2 <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="./HOW_IT_WORKS.md">Посмотреть документацию</a>
+      </div>
       <div class="meta"><span>Версия 1.2</span><span>Markdown edition</span><span>ChatGPT · DeepSeek · другие ИИ</span></div>
-      <div class="badges" aria-label="Ссылки проекта">
-        <a href="https://tretiy1337.ru" target="_blank" rel="noopener noreferrer" aria-label="Сайт разработчика"><img src="https://img.shields.io/badge/САЙТ_РАЗРАБОТЧИКА-tretiy1337.ru-7c8cff?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Сайт разработчика"></a>
-        <a href="https://github.com/shuto1337/Virtual-Dialogue-Project-Console." target="_blank" rel="noopener noreferrer" aria-label="Репозиторий GitHub"><img src="https://img.shields.io/badge/GITHUB-РЕПОЗИТОРИЙ-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="GitHub: репозиторий"></a>
-        <a href="./LICENSE" aria-label="Лицензия проекта"><img src="https://img.shields.io/badge/ЛИЦЕНЗИЯ-CC_BY_4.0-45b883?style=for-the-badge&amp;logo=creativecommons&amp;logoColor=white" alt="Лицензия CC BY 4.0"></a>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <div class="kicker">Инструменты системы</div>
+        <h2 class="section-title">Всё по полочкам. Без лишнего хаоса.</h2>
+        <p class="section-lead">Один промпт задаёт понятную структуру для разных типов задач и помогает не терять важные решения в длинных диалогах.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card"><span class="card-index">01</span><h3>Система тем</h3><p>Разделяй проекты, учёбу и идеи. У каждой темы есть собственный код, статус, резюме и следующий шаг.</p></article>
+        <article class="card"><span class="card-index">02</span><h3>Slash-команды</h3><p>Используй /help, /topic create, /topic open, /summarize и другие команды для управления работой.</p></article>
+        <article class="card"><span class="card-index">03</span><h3>Рабочие профили</h3><p>Переключай стиль работы под задачу: разработка, исследование, анализ, письмо, обучение или творчество.</p></article>
+        <article class="card"><span class="card-index">04</span><h3>Экспорт и импорт</h3><p>Переноси резюме тем между чатами с помощью экспорта и импорта текстовых резервных копий.</p></article>
+        <article class="card"><span class="card-index">05</span><h3>Работа с кодом</h3><p>Запрашивай полные файлы, ревью, отладку, тесты и техническую документацию в едином рабочем процессе.</p></article>
+        <article class="card"><span class="card-index">06</span><h3>Водяная метка</h3><p>Промпт предусматривает видимую метку VDPC V1 на создаваемых изображениях, если пользователь не попросил её убрать.</p></article>
       </div>
     </section>
-    <section class="wrap" id="features">
-      <h2 class="section-title">Что умеет VDPC</h2>
-      <p class="section-lead">Один промпт задаёт понятную структуру для разных типов задач. Команды обрабатываются самим ИИ в рамках текущего диалога.</p>
-      <div class="grid">
-        <article class="card"><h3>Система тем</h3><p>Разделяй проекты, учёбу и идеи. У каждой темы есть код, статус, краткое резюме и следующий шаг.</p></article>
-        <article class="card"><h3>Slash-команды</h3><p>Используй /help, /topic create, /topic open, /summarize, /plan и другие команды для управления работой.</p></article>
-        <article class="card"><h3>Рабочие профили</h3><p>Переключай подход под задачу: разработка, исследование, анализ, письмо, обучение или творчество.</p></article>
-        <article class="card"><h3>Экспорт и импорт</h3><p>Переноси резюме тем между чатами с помощью /topic export, /topics export и /topic import.</p></article>
-        <article class="card"><h3>Работа с кодом</h3><p>Запрашивай полные файлы, ревью, отладку, тесты и техническую документацию.</p></article>
-        <article class="card"><h3>Водяная метка</h3><p>Промпт требует видимую метку VDPC V1 на каждом созданном изображении, если пользователь не попросил убрать её.</p></article>
+
+    <section class="section wrap" id="start">
+      <div class="start-panel">
+        <div class="kicker">Быстрый старт</div>
+        <h2 class="section-title">Начни работу за минуту</h2>
+        <p class="section-lead">Установка не нужна. Просто передай Markdown-промпт выбранному ИИ.</p>
+        <div class="steps">
+          <div class="step"><span class="step-number">ШАГ 01</span><strong>Скачай файл</strong>Получи VDPC V1.2 в формате Markdown.</div>
+          <div class="step"><span class="step-number">ШАГ 02</span><strong>Передай ИИ</strong>Вставь весь текст в новый чат или поле пользовательских инструкций.</div>
+          <div class="step"><span class="step-number">ШАГ 03</span><strong>Открой справку</strong>Введи /help и посмотри доступные команды.</div>
+          <div class="step"><span class="step-number">ШАГ 04</span><strong>Создай тему</strong>Напиши /topic create и название своего проекта.</div>
+        </div>
       </div>
     </section>
-    <section class="wrap" id="start">
-      <h2 class="section-title">Начать за минуту</h2>
-      <p class="section-lead">Установка не нужна. Достаточно скопировать Markdown-промпт в новый диалог с поддерживаемой нейросетью.</p>
-      <div class="steps"><div class="step"><strong>Скачай файл</strong>Получи VDPC V1.2 в формате Markdown.</div><div class="step"><strong>Передай ИИ</strong>Вставь весь текст в новый чат или подходящее поле инструкций.</div><div class="step"><strong>Открой справку</strong>Введи /help и посмотри доступные команды.</div><div class="step"><strong>Создай тему</strong>Напиши /topic create и название своего проекта.</div></div>
+
+    <section class="wrap">
+      <div class="notice"><span class="notice-mark">i</span><div><strong>Важно знать.</strong> VDPC — это промпт, а не отдельная программа или настоящий терминал. Он не создаёт постоянную базу данных и не добавляет ИИ новые права или инструменты. Доступные функции зависят от платформы, модели и подключённых инструментов.</div></div>
     </section>
-    <section class="wrap"><div class="note"><strong>Важно:</strong> VDPC — это промпт, а не отдельная программа или настоящий терминал. Он не создаёт постоянную базу данных и не добавляет ИИ новые права или инструменты. Доступные функции зависят от платформы, модели и подключённых инструментов.</div></section>
   </main>
-  <footer><div class="wrap foot"><div>VDPC V1 · Virtual Dialogue & Project Console · 1.2</div><div><a href="https://github.com/shuto1337/Virtual-Dialogue-Project-Console.">GitHub</a> · <a href="./LICENSE">Лицензия CC BY 4.0</a></div></div></footer>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>VDPC V1 · Virtual Dialogue &amp; Project Console · Версия 1.2</div>
+      <div class="footer-links"><a href="https://tretiy1337.ru" target="_blank" rel="noopener noreferrer">Сайт разработчика</a><a href="https://github.com/shuto1337/Virtual-Dialogue-Project-Console." target="_blank" rel="noopener noreferrer">GitHub</a><a href="./LICENSE">Лицензия CC BY 4.0</a></div>
+    </div>
+  </footer>
 </body>
 </html>
