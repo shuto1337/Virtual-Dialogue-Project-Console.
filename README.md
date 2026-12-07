@@ -1,5 +1,9 @@
 # VDPC V1 — Virtual Dialogue & Project Console
 
+<p align="center">
+  <img src="./assets/VDPC-logo.png" alt="Логотип VDPC V1" width="420">
+</p>
+
 **VDPC V1** — универсальный Markdown-промпт, который превращает диалог с ИИ в организованное рабочее пространство с темами, профилями и slash-командами.
 
 [![Сайт разработчика](https://img.shields.io/badge/САЙТ_РАЗРАБОТЧИКА-tretiy1337.ru-7c8cff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://tretiy1337.ru)
